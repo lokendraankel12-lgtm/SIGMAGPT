@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "./config";
 import "./ChatWindow.css";
 import Chat from "./Chat.jsx";
 import { MyContext } from "./MyContext.jsx";
@@ -123,7 +124,7 @@ function ChatWindow() {
         };
 
         try {
-            const response = await fetch("http://localhost:8080/api/chat", options);
+            const response = await fetch(`${API_BASE_URL}/api/chat`, options);
             if (response.status === 401) {
                 setUser(null);
                 setAuthModal("login");
@@ -161,7 +162,7 @@ function ChatWindow() {
 
     const handleLogout = async () => {
         try {
-            await fetch("http://localhost:8080/api/auth/logout", {
+            await fetch(`${API_BASE_URL}/api/auth/logout`, {
                 method: "POST",
                 credentials: "include"
             });

@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "./config";
 import "./Sidebar.css";
 import { useContext, useEffect } from "react";
 import { MyContext } from "./MyContext.jsx";
@@ -18,7 +19,7 @@ function Sidebar() {
             return;
         }
         try {
-            const response = await fetch("http://localhost:8080/api/thread", {
+            const response = await fetch(`${API_BASE_URL}/api/thread`, {
                 credentials: "include"
             });
             if (!response.ok) {
@@ -52,7 +53,7 @@ function Sidebar() {
         setCurrThreadId(newThreadId);
 
         try {
-            const response = await fetch(`http://localhost:8080/api/thread/${newThreadId}`, {
+            const response = await fetch(`${API_BASE_URL}/api/thread/${newThreadId}`, {
                 credentials: "include"
             });
             if (!response.ok) return;
@@ -67,7 +68,7 @@ function Sidebar() {
 
     const deleteThread = async (threadId) => {
         try {
-            const response = await fetch(`http://localhost:8080/api/thread/${threadId}`, {
+            const response = await fetch(`${API_BASE_URL}/api/thread/${threadId}`, {
                 method: "DELETE",
                 credentials: "include"
             });

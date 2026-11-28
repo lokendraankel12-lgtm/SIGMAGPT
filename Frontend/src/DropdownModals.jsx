@@ -1,6 +1,8 @@
+import { API_BASE_URL } from "./config";
 import { useContext, useState } from "react";
 import { MyContext } from "./MyContext.jsx";
 import "./AuthModal.css";
+
 
 function DropdownModals({ activeModal, setActiveModal }) {
     const {
@@ -20,7 +22,7 @@ function DropdownModals({ activeModal, setActiveModal }) {
         try {
             await Promise.all(
                 allThreads.map((t) =>
-                    fetch(`http://localhost:8080/api/thread/${t.threadId}`, {
+                    fetch(`${API_BASE_URL}/api/thread/${t.threadId}`, {
                         method: "DELETE",
                         credentials: "include",
                     })

@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "./config";
 import { useState, useContext } from "react";
 import { MyContext } from "./MyContext.jsx";
 import "./AuthModal.css";
@@ -18,8 +19,8 @@ function AuthModal() {
     setError("");
 
     const url = isSignup
-      ? "http://localhost:8080/api/auth/signup"
-      : "http://localhost:8080/api/auth/login";
+      ? `${API_BASE_URL}/api/auth/signup`
+       : `${API_BASE_URL}/api/auth/login`;
 
     const payload = isSignup ? { name, email, password } : { email, password };
 
