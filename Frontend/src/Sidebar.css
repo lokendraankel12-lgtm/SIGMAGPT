@@ -1,15 +1,16 @@
 .sidebar {
-    background-color: #171717;
-    color: #b4b4b4;
+    background-color: var(--bg-sidebar);
+    color: var(--text-muted);
     height: 100vh;
     width: 320px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    border-right: 1px solid var(--border-color);
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-
-button {
+.sidebar button {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -17,7 +18,8 @@ button {
     padding: 10px;
     border-radius: 5px;
     background-color: transparent;
-    border: solid 0.5px rgba(255, 255, 255, 0.5);
+    border: solid 0.5px var(--border-color);
+    color: var(--text-main);
     cursor: pointer;
 }
 
@@ -29,18 +31,19 @@ button {
     object-fit: cover;
 }
 
-button span {
+.sidebar button span {
     font-size: 20px;
 }
 
-button:hover {
-    background-color: rgba(180, 180, 180, 0.05);
+.sidebar button:hover {
+    background-color: var(--bg-hover);
 }
 
 .history {
     margin: 10px;
     padding: 10px;
     height: 100%;
+    overflow-y: auto;
 }
 
 .history li {
@@ -51,10 +54,11 @@ button:hover {
     font-size: 14px;
     border: solid 10px transparent;
     position: relative;
+    color: var(--text-main);
 }
 
 .history li:hover {
-    background-color: rgba(180, 180, 180, 0.05);
+    background-color: var(--bg-hover);
     border-radius: 10px;
 }
 
@@ -63,18 +67,20 @@ button:hover {
     margin: 10px;
     font-size: 14px;
     text-align: center;
-    border-top: solid 0.25px rgba(255, 255, 255, 0.5);
+    color: var(--text-muted);
+    border-top: solid 0.5px var(--border-color);
 }
 
 .fa-trash {
     opacity: 0;
     position: absolute;
     right: 0;
+    color: var(--text-muted);
 }
 
 .history li:hover .fa-trash {
     opacity: 1;
-    color: #fff;
+    color: var(--text-main);
 }
 
 .fa-trash:hover {
@@ -82,6 +88,6 @@ button:hover {
 }
 
 .highlighted {
-    background-color: rgba(180, 180, 180, 0.05);
+    background-color: var(--bg-hover);
     border-radius: 10px;
 }

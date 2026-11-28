@@ -1,14 +1,18 @@
 * {
-    color: #ececec;
+    color: var(--text-main);
     font-family: Roboto, 'Open Sans', 'Helvetica Neue', sans-serif;
 }
 
 body {
     margin: 0;
     padding: 0;
+    background-color: var(--bg-main);
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .app {
-    background-color: #212121;
+    background-color: var(--bg-main);
+    color: var(--text-main);
     display: flex;
+    min-height: 100vh;
 }

@@ -1,0 +1,24 @@
+:root,
+[data-theme="dark"] {
+    --bg-main: #212121;
+    --bg-sidebar: #171717;
+    --bg-elevated: #2f2f2f;
+    --bg-hover: #2a2a2a;
+    --bg-user-msg: #2f2f2f;
+    --text-main: #ececec;
+    --text-muted: #b4b4b4;
+    --border-color: rgba(255, 255, 255, 0.14);
+    --accent-color: #10a37f;
+}
+
+[data-theme="light"] {
+    --bg-main: #ffffff;
+    --bg-sidebar: #f7f7f8;
+    --bg-elevated: #f0f0f2;
+    --bg-hover: #e7e7ea;
+    --bg-user-msg: #ececf1;
+    --text-main: #111111;
+    --text-muted: #555555;
+    --border-color: rgba(0, 0, 0, 0.14);
+    --accent-color: #10a37f;
+}
