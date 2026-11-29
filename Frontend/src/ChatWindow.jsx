@@ -4,13 +4,14 @@ import Chat from "./Chat.jsx";
 import { MyContext } from "./MyContext.jsx";
 import { useContext, useState, useEffect, useRef } from "react";
 import { ScaleLoader } from "react-spinners";
+import { v1 as uuidv1 } from "uuid";
 import DropdownModals from "./DropdownModals.jsx";
 
 function ChatWindow() {
     const {
         prompt, setPrompt,
         reply, setReply,
-        currThreadId,
+        currThreadId, setCurrThreadId,
         setPrevChats, setNewChat,
         setAllThreads,
         user, setUser,
@@ -172,6 +173,7 @@ function ChatWindow() {
         setUser(null);
         setAllThreads([]);
         setPrevChats([]);
+        setCurrThreadId(uuidv1());
         setNewChat(true);
         setIsOpen(false);
         setActiveModal(null);
