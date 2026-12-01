@@ -20,7 +20,7 @@ function AuthModal() {
 
     const url = isSignup
       ? `${API_BASE_URL}/api/auth/signup`
-       : `${API_BASE_URL}/api/auth/login`;
+      : `${API_BASE_URL}/api/auth/login`;
 
     const payload = isSignup ? { name, email, password } : { email, password };
 
@@ -37,6 +37,10 @@ function AuthModal() {
       if (!res.ok) {
         setError(data.message || "Authentication failed");
         return;
+      }
+
+      if (data.token) {
+        localStorage.setItem("sigmaToken", data.token);
       }
 
       setUser(data.user);

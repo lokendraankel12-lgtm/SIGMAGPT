@@ -1,10 +1,14 @@
 import express from "express";
 import passport from "passport";
 import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
 import User from "../models/user.js";
 import { isAuthenticated } from "../middleware/auth.js";
 
 const router = express.Router();
+
+const createToken = (user) =>
+    jwt.sign({ id: user._id }, process.env.SESSION_SECRET, { expiresIn: "7d" });
 
 router.post("/signup", async (req, res, next) => {
     try {
@@ -20,11 +24,13 @@ router.post("/signup", async (req, res, next) => {
 
         const hashedPassword = await bcrypt.hash(password, 10);
         const user = await User.create({ name, email, password: hashedPassword });
+        const token = createToken(user);
 
         req.login(user, (err) => {
             if (err) return next(err);
             return res.status(201).json({
                 message: "Signup successful",
+                token,
                 user: { id: user._id, name: user.name, email: user.email }
             });
         });
@@ -39,10 +45,12 @@ router.post("/login", (req, res, next) => {
         if (!user) {
             return res.status(401).json({ message: info?.message || "Invalid credentials" });
         }
+        const token = createToken(user);
         req.login(user, (loginErr) => {
             if (loginErr) return next(loginErr);
             return res.json({
                 message: "Login successful",
+                token,
                 user: { id: user._id, name: user.name, email: user.email }
             });
         });

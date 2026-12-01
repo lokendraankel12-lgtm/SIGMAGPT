@@ -1,5 +1,5 @@
 import './App.css';
-import { API_BASE_URL } from "./config";
+import { API_BASE_URL, getAuthHeaders } from "./config";
 import Sidebar from "./Sidebar.jsx";
 import ChatWindow from "./ChatWindow.jsx";
 import { MyContext } from "./MyContext.jsx";
@@ -32,12 +32,14 @@ function App() {
     const checkAuth = async () => {
       try {
         const res = await fetch(`${API_BASE_URL}/api/auth/me`, {
+          headers: getAuthHeaders(),
           credentials: "include"
         });
         if (res.ok) {
           const data = await res.json();
           setUser(data.user);
         } else {
+          localStorage.removeItem("sigmaToken");
           setUser(null);
         }
       } catch (err) {

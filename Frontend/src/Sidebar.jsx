@@ -1,4 +1,4 @@
-import { API_BASE_URL } from "./config";
+import { API_BASE_URL, getAuthHeaders } from "./config";
 import blacklogo from "./assets/blacklogo.png";
 import "./Sidebar.css";
 import { useContext, useEffect, useState } from "react";
@@ -23,6 +23,7 @@ function Sidebar() {
         }
         try {
             const response = await fetch(`${API_BASE_URL}/api/thread`, {
+                headers: getAuthHeaders(),
                 credentials: "include"
             });
             if (!response.ok) {
@@ -59,6 +60,7 @@ function Sidebar() {
 
         try {
             const response = await fetch(`${API_BASE_URL}/api/thread/${newThreadId}`, {
+                headers: getAuthHeaders(),
                 credentials: "include"
             });
             if (!response.ok) return;
@@ -75,6 +77,7 @@ function Sidebar() {
         try {
             const response = await fetch(`${API_BASE_URL}/api/thread/${threadId}`, {
                 method: "DELETE",
+                headers: getAuthHeaders(),
                 credentials: "include"
             });
             if (!response.ok) return;

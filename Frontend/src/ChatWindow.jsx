@@ -1,4 +1,4 @@
-import { API_BASE_URL } from "./config";
+import { API_BASE_URL, getAuthHeaders } from "./config";
 import "./ChatWindow.css";
 import Chat from "./Chat.jsx";
 import { MyContext } from "./MyContext.jsx";
@@ -114,9 +114,9 @@ function ChatWindow() {
 
         const options = {
             method: "POST",
-            headers: {
+            headers: getAuthHeaders({
                 "Content-Type": "application/json"
-            },
+            }),
             credentials: "include",
             body: JSON.stringify({
                 message: prompt,
@@ -127,6 +127,7 @@ function ChatWindow() {
         try {
             const response = await fetch(`${API_BASE_URL}/api/chat`, options);
             if (response.status === 401) {
+                localStorage.removeItem("sigmaToken");
                 setUser(null);
                 setAuthModal("login");
                 setLoading(false);
@@ -165,11 +166,13 @@ function ChatWindow() {
         try {
             await fetch(`${API_BASE_URL}/api/auth/logout`, {
                 method: "POST",
+                headers: getAuthHeaders(),
                 credentials: "include"
             });
         } catch (err) {
             console.log(err);
         }
+        localStorage.removeItem("sigmaToken");
         setUser(null);
         setAllThreads([]);
         setPrevChats([]);
