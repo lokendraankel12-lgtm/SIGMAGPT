@@ -247,11 +247,12 @@
 
 @media (max-width: 768px) {
     .navbar {
-        padding: 0.75rem 0.75rem 0.75rem 4.35rem;
+        padding: 0.75rem 0.75rem 0.75rem 1rem;
     }
 
     .brandTitle {
         font-size: 0.92rem;
+        margin-left: 2.75rem;
     }
 
     .navActions {
