@@ -38,12 +38,14 @@
 }
 
 .gptDiv {
+    max-width: 100%;
     text-align: left;
     font-size: 0.9rem;
     color: var(--text-main);
     margin-bottom: 1.2rem;
     overflow-wrap: break-word;
     word-break: break-word;
+    box-sizing: border-box;
 }
 
 .userMessage {
