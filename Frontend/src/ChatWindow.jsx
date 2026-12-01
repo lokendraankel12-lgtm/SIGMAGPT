@@ -182,10 +182,11 @@ function ChatWindow() {
     return (
         <div className="chatWindow">
             <div className="navbar">
-                <span>SigmaGPT <i className="fa-solid fa-chevron-down"></i></span>
+                <span className="brandTitle">SigmaGPT <i className="fa-solid fa-chevron-down"></i></span>
 
-                <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                <div className="navActions">
                     <button
+                        type="button"
                         className="themeToggleBtn"
                         onClick={toggleTheme}
                         title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
@@ -202,14 +203,16 @@ function ChatWindow() {
                             <span className="userIcon"><i className="fa-solid fa-user"></i></span>
                         </div>
                     ) : (
-                        <div className="authButtons" style={{ display: "flex", gap: "10px" }}>
+                        <div className="authButtons">
                             <button
+                                type="button"
                                 onClick={() => setAuthModal("login")}
                                 className="loginBtn"
                             >
                                 Log In
                             </button>
                             <button
+                                type="button"
                                 onClick={() => setAuthModal("signup")}
                                 className="signupBtn"
                             >

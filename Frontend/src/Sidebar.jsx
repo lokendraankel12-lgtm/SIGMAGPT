@@ -1,7 +1,7 @@
 import { API_BASE_URL } from "./config";
 import blacklogo from "./assets/blacklogo.png";
 import "./Sidebar.css";
-import { useContext, useEffect } from "react";
+import { useContext, useEffect, useState } from "react";
 import { MyContext } from "./MyContext.jsx";
 import { v1 as uuidv1 } from "uuid";
 
@@ -13,6 +13,8 @@ function Sidebar() {
         setCurrThreadId, setPrevChats,
         user
     } = useContext(MyContext);
+
+    const [isOpen, setIsOpen] = useState(false);
 
     const getAllThreads = async () => {
         if (!user) {
@@ -48,10 +50,12 @@ function Sidebar() {
         setReply(null);
         setCurrThreadId(uuidv1());
         setPrevChats([]);
+        setIsOpen(false);
     };
 
     const changeThread = async (newThreadId) => {
         setCurrThreadId(newThreadId);
+        setIsOpen(false);
 
         try {
             const response = await fetch(`${API_BASE_URL}/api/thread/${newThreadId}`, {
@@ -88,35 +92,53 @@ function Sidebar() {
     };
 
     return (
-        <section className="sidebar">
-            <button onClick={createNewChat}>
-                <img src={blacklogo} alt="gpt logo" className="logo" />
-                <span><i className="fa-solid fa-pen-to-square"></i></span>
+        <>
+            <button
+                type="button"
+                className="mobile-sidebar-toggle"
+                onClick={() => setIsOpen(prev => !prev)}
+                aria-label="Toggle sidebar"
+            >
+                <i className={`fa-solid ${isOpen ? "fa-xmark" : "fa-bars"}`}></i>
             </button>
 
-            <ul className="history">
-                {allThreads?.map((thread, idx) => (
-                    <li
-                        key={idx}
-                        onClick={() => changeThread(thread.threadId)}
-                        className={thread.threadId === currThreadId ? "highlighted" : " "}
-                    >
-                        {thread.title}
-                        <i
-                            className="fa-solid fa-trash"
-                            onClick={(e) => {
-                                e.stopPropagation();
-                                deleteThread(thread.threadId);
-                            }}
-                        ></i>
-                    </li>
-                ))}
-            </ul>
+            {isOpen && (
+                <div
+                    className="sidebar-backdrop"
+                    onClick={() => setIsOpen(false)}
+                ></div>
+            )}
 
-            <div className="sign">
-                <p>By Lokendra&hearts;</p>
-            </div>
-        </section>
+            <section className={`sidebar ${isOpen ? "open" : ""}`}>
+                <button onClick={createNewChat}>
+                    <img src={blacklogo} alt="gpt logo" className="logo" />
+                    <span><i className="fa-solid fa-pen-to-square"></i></span>
+                </button>
+
+                <ul className="history">
+                    {allThreads?.map((thread, idx) => (
+                        <li
+                            key={idx}
+                            onClick={() => changeThread(thread.threadId)}
+                            className={thread.threadId === currThreadId ? "highlighted" : " "}
+                        >
+                            {thread.title}
+                            <i
+                                className="fa-solid fa-trash"
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    deleteThread(thread.threadId);
+                                }}
+                            ></i>
+                        </li>
+                    ))}
+                </ul>
+
+                <div className="sign">
+                    <p>By Lokendra&hearts;</p>
+                </div>
+            </section>
+        </>
     );
 }
 

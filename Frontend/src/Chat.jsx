@@ -87,8 +87,8 @@ function Chat() {
     const lastContent = latestReply === null ? prevChats[lastIdx]?.content : latestReply;
 
     return (
-        <>
-            {newChat && <h1>Start a New Chat!</h1>}
+        <div className="chatContainer">
+            {newChat && <h1 className="welcomeTitle">Start a New Chat!</h1>}
             <div className="chats">
                 {
                     prevChats?.slice(0, -1).map((chat, idx) => 
@@ -131,7 +131,7 @@ function Chat() {
                 }
 
             </div>
-        </>
+        </div>
     )
 }
 

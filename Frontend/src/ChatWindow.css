@@ -3,11 +3,14 @@
     color: var(--text-main);
     height: 100vh;
     width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
     text-align: center;
+    box-sizing: border-box;
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -18,12 +21,30 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-right: 1.5rem;
+    padding: 0.75rem 1.5rem 0.75rem 2rem;
     box-sizing: border-box;
 }
 
-.navbar > span {
-    margin: 1rem 2rem;
+.brandTitle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.navActions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.authButtons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
 }
 
 .themeToggleBtn {
@@ -38,6 +59,7 @@
     justify-content: center;
     cursor: pointer;
     font-size: 0.95rem;
+    flex-shrink: 0;
     transition: background-color 0.2s ease;
 }
 
@@ -52,6 +74,8 @@
     background: transparent;
     color: var(--text-main);
     cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .loginBtn:hover {
@@ -66,10 +90,13 @@
     color: #fff;
     cursor: pointer;
     font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .userIconDiv {
-    margin: 1rem 0.5rem;
+    margin: 0.5rem 0.25rem;
+    flex-shrink: 0;
 }
 
 .userIcon {
@@ -90,6 +117,8 @@
 /* chat input */
 .chatInput {
     width: 100%;
+    padding: 0 1rem;
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -183,34 +212,6 @@
 .info {
     font-size: 0.8rem;
     padding: 0.5rem;
+    margin: 0;
     color: var(--text-muted);
-}
-
-/* dropdown css */
-
-.dropDown {
-    position: absolute;
-    top: 4rem;
-    right: 2rem;
-    width: 170px;
-    background-color: var(--bg-elevated);
-    border: 1px solid var(--border-color);
-    padding: 0.3rem 0.5rem;
-    border-radius: 8px;
-    text-align: left;
-    z-index: 1000;
-    box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.18);
-}
-
-.dropDownItem {
-    font-size: 0.9rem;
-    margin: 0.3rem 0rem;
-    padding: 0.5rem 0.4rem;
-    cursor: pointer;
-    color: var(--text-main);
-}
-
-.dropDownItem:hover {
-    background-color: var(--bg-hover);
-    border-radius: 6px;
 }
