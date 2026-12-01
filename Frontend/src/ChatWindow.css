@@ -215,3 +215,72 @@
     margin: 0;
     color: var(--text-muted);
 }
+
+/* dropdown css */
+
+.dropDown {
+    position: absolute;
+    top: 4rem;
+    right: 1.5rem;
+    width: 170px;
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-color);
+    padding: 0.3rem 0.5rem;
+    border-radius: 8px;
+    text-align: left;
+    z-index: 1000;
+    box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+.dropDownItem {
+    font-size: 0.9rem;
+    margin: 0.3rem 0rem;
+    padding: 0.5rem 0.4rem;
+    cursor: pointer;
+    color: var(--text-main);
+}
+
+.dropDownItem:hover {
+    background-color: var(--bg-hover);
+    border-radius: 6px;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0.75rem 0.75rem 0.75rem 4.35rem;
+    }
+
+    .brandTitle {
+        font-size: 0.92rem;
+    }
+
+    .navActions {
+        gap: 6px;
+    }
+
+    .authButtons {
+        gap: 6px;
+    }
+
+    .themeToggleBtn {
+        height: 30px;
+        width: 30px;
+        font-size: 0.85rem;
+    }
+
+    .loginBtn,
+    .signupBtn {
+        padding: 5px 9px;
+        font-size: 0.78rem;
+    }
+
+    .inputBox input {
+        padding: 15px 76px 15px 14px;
+        font-size: 0.88rem;
+    }
+
+    .info {
+        font-size: 0.72rem;
+        padding: 0.4rem 0.25rem;
+    }
+}
